@@ -4,7 +4,8 @@ from django import template
 from django.conf import settings
 from django.contrib.staticfiles import finders
 from django.templatetags.static import static
-from django.utils.html import format_html
+from django.utils.html import format_html, escape
+from django.utils.safestring import mark_safe
 
 from nucleo.utilidades import formatear_rut
 
@@ -113,6 +114,57 @@ def nav_activo(context, nombres):
         if coincidencia.view_name == nombre:
             return "active"
     return ""
+
+
+ETIQUETAS_CAMBIOS = {
+    "evento": "Evento",
+    "inicio_sesion": "inicio de sesión",
+    "cierre_sesion": "cierre de sesión",
+    "hash_contrasena": "contraseña",
+    "foto_perfil": "foto de perfil",
+    "activo": "estado",
+    "id_rol": "rol",
+    "nombre": "nombre",
+    "apellidos": "apellidos",
+    "correo": "correo",
+    "telefono": "teléfono",
+    "rut": "RUT",
+    "estado": "estado",
+    "tipo": "tipo",
+    "marca": "marca",
+    "modelo": "modelo",
+    "cantidad": "cantidad",
+    "bytes": "tamaño",
+}
+
+
+def _valor_legible(clave, valor):
+    if valor is None:
+        return "—"
+    if isinstance(valor, bool):
+        return "sí" if valor else "no"
+    if clave == "activo":
+        return "activo" if valor else "inactivo"
+    if clave == "hash_contrasena":
+        return "••••••••"
+    texto = str(valor).replace("_", " ")
+    etiqueta = ETIQUETAS_CAMBIOS.get(texto, texto)
+    return etiqueta
+
+
+@register.filter
+def formato_cambios(datos):
+    if not datos or not isinstance(datos, dict):
+        return "—"
+    partes = []
+    for clave, valor in datos.items():
+        etiqueta = ETIQUETAS_CAMBIOS.get(clave, clave.replace("_", " "))
+        valor_texto = _valor_legible(clave, valor)
+        partes.append(format_html(
+            '<span class="fw-semibold">{}</span>: {}',
+            etiqueta, escape(str(valor_texto)),
+        ))
+    return mark_safe(", ".join(str(p) for p in partes))
 
 
 @register.inclusion_tag("componentes/_campo.html")

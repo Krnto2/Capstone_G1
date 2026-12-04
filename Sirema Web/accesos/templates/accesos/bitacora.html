@@ -26,8 +26,8 @@
           <td class="mono">{{ e.entidad_afectada }}</td>
           <td class="mono">{{ e.id_registro|truncatechars:14 }}</td>
           <td style="min-width:260px">
-            {% if e.datos_anteriores %}<div class="text-body-secondary"><span class="fw-semibold">Antes:</span> <span class="mono">{{ e.datos_anteriores|truncatechars:160 }}</span></div>{% endif %}
-            {% if e.datos_nuevos %}<div><span class="fw-semibold">Después:</span> <span class="mono">{{ e.datos_nuevos|truncatechars:160 }}</span></div>{% endif %}
+            {% if e.datos_anteriores %}<div class="text-body-secondary"><span class="fw-semibold">Antes:</span> {{ e.datos_anteriores|formato_cambios }}</div>{% endif %}
+            {% if e.datos_nuevos %}<div><span class="fw-semibold">Después:</span> {{ e.datos_nuevos|formato_cambios }}</div>{% endif %}
           </td>
           <td class="pe-3 mono">{{ e.direccion_ip|default:"—" }}</td>
         </tr>
