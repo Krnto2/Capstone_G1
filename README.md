@@ -116,10 +116,10 @@ El trabajo se coordina mediante ramas por funcionalidad y revisión cruzada ante
 | Fase | Semanas | Contenido |
 |---|---|---|
 | Fase 1 | 1 a 4 | Definición del proyecto, levantamiento y especificación de requisitos |
-| Fase 2 | 5 a 15 | Diseño, construcción de los módulos, pruebas, despliegue y documentación |
-| Fase 3 | 16 a 18 | Presentación del proyecto ante la comisión evaluadora |
+| Fase 2 | 5 a 16 | Diseño, construcción de los módulos, pruebas, despliegue y documentación |
+| Fase 3 | 16 a 17 | Presentación del proyecto ante la comisión evaluadora |
 
-Hitos de entrega: definición del proyecto en la semana 4, informe de avance en la semana 10 e informe final en la semana 15.
+Hitos de entrega: definición del proyecto en la semana 4, informe de avance en la semana 10, entrega del sistema a la compañía en la semana 16 (03/12/2026) y presentación final en la semana 17 (10/12/2026).
 
 ---
 
@@ -128,6 +128,7 @@ Hitos de entrega: definición del proyecto en la semana 4, informe de avance en 
 - **Documentacion**: especificación de requerimientos (ERS), documento de arquitectura (DAS), casos de uso y modelo de datos.
 - **Fase 1**: evidencias grupales e individuales de la definición del proyecto.
 - **Fase 2**: evidencias grupales e individuales del desarrollo del proyecto.
+- **FASE 3**: entrega final: documentos del proyecto (ERS, DAS, plan de pruebas, manual técnico, documento de cierre, carta de entrega, certificado de aceptación y carta Gantt), presentación final y diarios de reflexión.
 - **Sirema Web**: código fuente de la aplicación, organizado por módulos de dominio, con sus pruebas y archivos de despliegue.
 - **.github/workflows**: ejecución automática de las pruebas.
 
@@ -144,7 +145,7 @@ Hitos de entrega: definición del proyecto en la semana 4, informe de avance en 
 
 ## Estado del proyecto
 
-Versión 0.9.0, candidata para pruebas de aceptación. La aplicación implementa los módulos de accesos, inventario, revisiones y reportes.
+Versión 0.9.1, implantada en el servidor del cuartel y aceptada por la jefatura en diciembre de 2026. La aplicación implementa los módulos de accesos, inventario, revisiones y reportes, con 179 pruebas automatizadas y 82 % de cobertura.
 
 ---
 

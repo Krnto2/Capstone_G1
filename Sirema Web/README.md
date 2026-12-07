@@ -4,7 +4,7 @@ Sistema web para el control de mantenciones y revisiones periódicas del materia
 **Octava Compañía del Cuerpo de Bomberos de Talcahuano**.
 Proyecto APT Capstone · Duoc UC, Sede San Andrés · APT122 sección 004D · Grupo 1.
 
-Implementa la ERS v1.1 (RF-01 a RF-12, RNF-01 a RNF-11) y la arquitectura del DAS v1.0: monolito
+Implementa la ERS v1.3 (RF-01 a RF-12, RNF-01 a RNF-11) y la arquitectura del DAS v1.2: monolito
 modular en capas con **Django 5.2**, **PostgreSQL 16**, **Bootstrap 5** servido localmente y
 **Docker Compose** con cuatro contenedores. Funciona en la red del cuartel sin internet.
 
@@ -157,7 +157,7 @@ docker compose cp sirema-web:/respaldos/diarios /ruta/al/disco/sirema-$(date +%Y
 pytest --cov=accesos --cov=inventario --cov=revisiones --cov=reportes --cov=nucleo
 ```
 
-147 pruebas organizadas por caso de prueba del ERS (CP-01 a CP-12). Cobertura actual: 79 % global y
+179 pruebas (83 unitarias y 96 de integración) organizadas por caso de prueba del ERS (CP-01 a CP-12). Cobertura actual: 82 % global y
 84–98 % en servicios, modelos, programador e indicadores. GitHub Actions (`.github/workflows/sirema-pruebas.yml`, en la raíz del repositorio)
 las ejecuta sobre PostgreSQL 16 y exige al menos 70 %.
 
@@ -184,7 +184,7 @@ las ejecuta sobre PostgreSQL 16 y exige al menos 70 %.
 
 ### Decisiones de implementación respecto del modelo de datos
 
-- Las 19 tablas y sus columnas conservan los nombres del modelo relacional (`db_table` y `db_column`).
+- Las 19 tablas del modelo relacional conservan sus nombres y columnas (`db_table` y `db_column`); en la construcción se agregaron `foto_perfil`, `asignacion_responsable` y `revision_responsable`, para un total de 22.
 - Una tarea puede estar a cargo de varios bomberos: `asignacion_responsable` y `revision_responsable`
   reemplazan a `id_usuario_responsable`. Cualquiera de ellos ejecuta la revisión,
   basta una vez y cuenta una sola en el cumplimiento.
@@ -202,4 +202,4 @@ las ejecuta sobre PostgreSQL 16 y exige al menos 70 %.
 - Se agregó `UNIQUE (id_asignacion, fecha_programada)` en `revision` y el usuario técnico «sistema»
   (DAS 4.2.5).
 
-Versión del software: **0.9.1** (versión candidata para pruebas de aceptación, DAS 9.2).
+Versión del software: **0.9.1**, implantada en el servidor del cuartel y aceptada por la jefatura (plan de versiones en el DAS 9.2).
