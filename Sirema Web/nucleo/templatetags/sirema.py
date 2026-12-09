@@ -4,6 +4,8 @@ from django import template
 from django.conf import settings
 from django.contrib.staticfiles import finders
 from django.templatetags.static import static
+from django.utils import timezone
+from django.utils.dateparse import parse_datetime
 from django.utils.html import format_html, escape
 from django.utils.safestring import mark_safe
 
@@ -135,6 +137,11 @@ ETIQUETAS_CAMBIOS = {
     "modelo": "modelo",
     "cantidad": "cantidad",
     "bytes": "tamaño",
+    "tamano_bytes": "tamaño",
+    "hash_sha256": "huella SHA-256",
+    "descripcion": "descripción",
+    "fotografias": "fotografías",
+    "acciones": "acciones tomadas",
 }
 
 
@@ -147,6 +154,19 @@ def _valor_legible(clave, valor):
         return "activo" if valor else "inactivo"
     if clave == "hash_contrasena":
         return "••••••••"
+    if clave in ("bytes", "tamano_bytes") and isinstance(valor, int):
+        return f"{valor / 1024:.0f} KB"
+    if clave == "hash_sha256":
+        return f"{str(valor)[:12]}…"
+    if clave.startswith("fecha") and isinstance(valor, str) and (fecha := parse_datetime(valor)):
+        return timezone.localtime(fecha).strftime("%d-%m-%Y %H:%M") if timezone.is_aware(fecha) else fecha.strftime("%d-%m-%Y %H:%M")
+    if isinstance(valor, list):
+        return "; ".join(_valor_legible(clave, v) for v in valor) or "—"
+    if isinstance(valor, dict):
+        if "id_punto" in valor:
+            texto = f"punto {valor['id_punto']}: {_valor_legible('resultado', valor.get('resultado'))}"
+            return texto + (f" ({valor['valor']})" if valor.get("valor") not in (None, "") else "")
+        return ", ".join(f"{k.replace('_', ' ')}: {_valor_legible(k, v)}" for k, v in valor.items())
     texto = str(valor).replace("_", " ")
     etiqueta = ETIQUETAS_CAMBIOS.get(texto, texto)
     return etiqueta
@@ -158,13 +178,16 @@ def formato_cambios(datos):
         return "—"
     partes = []
     for clave, valor in datos.items():
+        # Los identificadores internos y los campos vacíos no aportan al lector; siguen guardados en la bitácora.
+        if valor is None or (clave.startswith("id_") and clave != "id_rol"):
+            continue
         etiqueta = ETIQUETAS_CAMBIOS.get(clave, clave.replace("_", " "))
         valor_texto = _valor_legible(clave, valor)
         partes.append(format_html(
             '<span class="fw-semibold">{}</span>: {}',
             etiqueta, escape(str(valor_texto)),
         ))
-    return mark_safe(", ".join(str(p) for p in partes))
+    return mark_safe(", ".join(str(p) for p in partes)) if partes else "—"
 
 
 @register.inclusion_tag("componentes/_campo.html")

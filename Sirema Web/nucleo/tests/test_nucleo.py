@@ -56,3 +56,20 @@ class TestAlmacenamiento:
     def test_no_permite_rutas_fuera_del_volumen(self):
         with pytest.raises(ErrorAlmacenamiento):
             ServicioAlmacenamiento().ruta_absoluta("../../etc/passwd")
+
+
+def test_formato_cambios_muestra_resultados_legibles():
+    from nucleo.templatetags.sirema import formato_cambios
+    html = str(formato_cambios({"resultados": [{"id_punto": 1, "resultado": "conforme", "valor": "Sí"},
+                                               {"id_punto": 3, "resultado": "falla", "valor": "4"},
+                                               {"id_punto": 4, "resultado": "conforme", "valor": None}]}))
+    assert "punto 1: conforme (Sí); punto 3: falla (4); punto 4: conforme" in html
+    assert "[" not in html and "{" not in html
+
+
+def test_formato_cambios_oculta_ids_y_resume_datos_tecnicos():
+    from nucleo.templatetags.sirema import formato_cambios
+    html = str(formato_cambios({"id_revision": 9, "hash_sha256": "f540262c0b0b6779dbbc674918", "tamano_bytes": 27927,
+                                "fecha_apertura": "2026-12-09T21:13:39+00:00", "fecha_cierre": None}))
+    assert "id revision" not in html and "fecha cierre" not in html
+    assert "f540262c0b0b…" in html and "27 KB" in html and "09-12-2026" in html
